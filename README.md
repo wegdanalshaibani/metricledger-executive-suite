@@ -1,12 +1,17 @@
-# MetricLedger — Enterprise Financial & ROI Calculator Suite
+# MetricLedger &amp; MetricLedger MCP Server — Enterprise Financial Suite &amp; AI Agent Tools
 
-**Live Platform:** [metricledgerhq.com](https://metricledgerhq.com/) • **Role:** Solutions Architect & Creator • **Focus:** FinOps • Deterministic Systems • Zero-Trust Privacy
+**Live Platform:** [metricledgerhq.com](https://metricledgerhq.com/) • **MCP Server Guide:** [metricledgerhq.com/mcp](https://metricledgerhq.com/mcp/) • **MCP Endpoint:** `https://mcp.metricledgerhq.com/mcp` • **Role:** Solutions Architect &amp; Creator • **Focus:** MCP • Cloudflare Workers • FinOps • Deterministic Systems
 
 ---
 
 ## English Overview
 
 **MetricLedger** is a suite of **25 free, deterministic enterprise calculators** across five high-stakes decision domains — built for CTOs, CFOs, founders, and real estate investors who need auditable math instead of broken spreadsheets or AI guesswork.
+
+### Official MetricLedger MCP Server (28 Live Tools for AI Agents)
+- **Zero-Auth Remote Endpoint:** `https://mcp.metricledgerhq.com/mcp` (Stateless Streamable HTTP on Cloudflare Workers, `/health` check available).
+- **28 Read-Only Zod-Validated Tools:** Exposes all 25 calculators (`calc_llm_api_roi`, `calc_gpu_cloud_vs_onprem`, `calc_llm_vram_sizing`, `calc_cloud_tco_egress`, `calc_us_llc_vs_scorp`, `calc_cap_rate_dscr`, etc.) plus 3 discovery &amp; 2026 benchmark tools (`list_metricledger_tools`, `get_comparison_benchmark`, `get_pricing_benchmarks`).
+- **Client Compatibility:** Verified out-of-the-box in **Claude** (Custom Connector with No Sign-In), **Cursor**, **Windsurf**, and **Claude Code CLI** — zero prompt or PII storage.
 
 ### Key Architectural Decisions
 - **100% Client-Side Privacy:** Sensitive cloud bills, payroll figures, and financial assumptions never leave the user's browser.
@@ -23,9 +28,10 @@
 ```mermaid
 flowchart LR
     U[Executive / CTO / CFO] --> UI[Client-Side Calculator UI]
-    UI --> ENG[Deterministic Formula Engine<br/>2026 Benchmarks]
+    AI[Claude / Cursor / AI Agent] -->|Streamable HTTP MCP| MCP[Cloudflare Worker MCP Server]
+    UI --> ENG[Shared Deterministic Formula Core<br/>2026 Benchmarks]
+    MCP --> ENG
     ENG --> OUT[Auditable Results & ROI Model]
-    OUT --> URL[Shareable URL State<br/>Zero Server Storage]
 ```
 
 ### Leadership & Product Ownership
@@ -36,7 +42,14 @@ flowchart LR
 
 <div dir="rtl" align="right">
 
-## نبذة بالعربية — منصة MetricLedger
+## نبذة بالعربية — منصة MetricLedger وخادم MCP الرسمي
+
+**MetricLedger** هي منصة تضم **25 أداة وحاسبة مالية وتقنية قطعية مجانية**، بالإضافة إلى **خادم MetricLedger MCP الرسمي** (`https://mcp.metricledgerhq.com/mcp`) الذي يتيح لـ Claude وCursor ووكلاء الذكاء الاصطناعي استدعاء **28 أداة موثقة للقراءة فقط** بمعايير 2026 بدلاً من تخمينات النماذج اللغوية.
+
+### أبرز القرارات الهندسية وخادم MCP
+- **خادم MCP بلا خادم ومجاني بدون مصادقة:** يعمل على **Cloudflare Workers** عبر Streamable HTTP مع التحقق الصارم عبر **Zod** ولا يحتفظ بأي بيانات أو مدخلات (`Stateless & Read-Only`).
+- **نواة حسابية موحدة (`Shared Core`):** واجهة الويب وخادم الـ MCP يستدعيان نفس معادلات TypeScript الدقيقة (تكاليف LLM وVRAM، تجمعات GPU، ضرائب LLC/S-Corp، وDSCR العقاري).
+- **دليل الربط الرسمي:** [`metricledgerhq.com/mcp/`](https://metricledgerhq.com/mcp/) لربط Claude وCursor وClaude Code CLI في ثوانٍ.
 
 **MetricLedger** هي منصة تضم **25 أداة وحاسبة مالية وتقنية قطعية مجانية** تغطي خمسة قطاعات حيوية، صُممت لمساعدة المدراء التنفيذيين (CTOs / CFOs) ورواد الأعمال على اتخاذ قرارات مبنية على رياضيات دقيقة ومعايير 2026 بدلاً من التخمينات أو هلوسات الذكاء الاصطناعي.
 
